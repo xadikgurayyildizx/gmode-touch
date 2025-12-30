@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>G-MODE • Touch Frequency</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{
+    margin:0;
+    background:#000;
+    color:#0f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:system-ui;
+    user-select:none;
+  }
+  #pad{
+    width:80vw;
+    height:80vw;
+    max-width:320px;
+    max-height:320px;
+    border:2px solid #0f0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div id="pad">DOKUN</div>
+
+<script>
+let ctx, osc, gain;
+const pad = document.getElementById("pad");
+
+pad.addEventListener("touchstart", ()=>{
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  osc = ctx.createOscillator();
+  gain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = 111;
+  gain.gain.value = 0.2;
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+});
+
+pad.addEventListener("touchend", ()=>{
+  osc.stop();
+  ctx.close();
+});
+</script>
+
+</body>
+</html>
